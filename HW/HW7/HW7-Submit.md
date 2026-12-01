@@ -80,10 +80,11 @@ For each workload, choose the architecture you would investigate first (CPU, GPU
 ### N4 — Make specialization concrete (10 pts)
 
 - **Architecture / feature:** Google's Tensor Processing Unit (TPU), specifically its Matrix Multiply Unit (MXU) and systolic array architecture.
-- **What workload or operation it is designed to accelerate:** Large-scale neural-network operations, particularly matrix multiplication and multiply-accumulate operations used during neural-network training and inference.
+- **What workload or operation it is designed to accelerate:** Neural-network matrix multiplication and multiply-accumulate operations. The first-generation TPU described in my source was built for inference, while later TPU generations also support training.
 - **What architectural specialization you found:** The TPU uses a two-dimensional grid of multiply-accumulate units called a systolic array. Data flows through the array between neighboring processing elements, allowing weights and intermediate values to be reused without repeatedly accessing external memory. This allows many matrix calculations to happen simultaneously.
 - **Why that specialization helps:** Neural networks perform enormous numbers of matrix operations, so having dedicated hardware for these calculations significantly improves throughput and energy efficiency. The systolic array reduces unnecessary data movement by reusing values within the hardware instead of repeatedly fetching them from memory. This makes it particularly effective for large, regular matrix operations.
-- **Source:** Jouppi et al., In-Datacenter Performance Analysis of a Tensor Processing Unit, ISCA 2017. Google Research - TPU architecture paper.
+- **Source:** Jouppi et al., In-Datacenter Performance Analysis of a Tensor Processing Unit, ISCA 2017. Google Research - TPU architecture paper. https://arxiv.org/pdf/1704.04760
+- Google's Cloud TPU architecture page. https://docs.cloud.google.com/tpu/docs/system-architecture-tpu-vm
 
 ### N5 — Catch the AI (15 pts)
 
