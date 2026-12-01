@@ -49,7 +49,7 @@ number, see the instructions there.
 Correct this statement: "A GPU is basically a faster CPU with thousands of smaller CPU cores." In 2–4 sentences, explain why that description is incomplete, referencing architectural tradeoffs, throughput, and workload characteristics.
 
 > Your answer:
-> A GPU is not a faster CPU with more cores. It is a throughput-oriented design that gives up the machinery CPUs use to make a single thread fast and spends that area on many simple arithmetic lanes, large register files, and high memory bandwidth. Its lanes are grouped so that 32 threads share one instruction fetch and decode (SIMT), and it hides memory latency by switching among thousands of resident warps instead of avoiding the latency. This makes it much better on regular, data-parallel, high-arithmetic-intensity work such as matrix multiplication, but much worse than a CPU on serial, branch-heavy, or latency-bound work, so it is a different tradeoff and **not** a faster version of the **same** thing.
+> A GPU is not a faster CPU with more cores. It is a throughput-oriented design that gives up the machinery CPUs use to make a single thread fast and spends that area on many simple arithmetic lanes, large register files, and high memory bandwidth. Its lanes are grouped so that 32 threads share one instruction fetch and decode and it hides memory latency by switching among thousands of resident warps instead of avoiding the latency. This makes it much better on regular, data-parallel, high-arithmetic-intensity work like matrix multiplication, but much worse than a CPU on serial, branch-heavy, or latency-bound work, so it is a different tradeoff and **not** a faster version of the **same** thing.
 
 ### N2 — Explain the crossover (15 pts)
 
